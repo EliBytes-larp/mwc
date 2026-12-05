@@ -6,16 +6,17 @@ Minimal C++ wallpaper setter for X11/XWayland.
 - Supports image and video files via FFmpeg
 - Exits after the wallpaper is set
 
-## Build
+## Dependencies
 
-```sh
-g++ -O2 -s -o mwc mwc.cpp -lX11 -lavformat -lavcodec -lavutil -lswscale
-```
+- Arch: `sudo pacman -S libx11 ffmpeg`
+- Debian/Ubuntu: `sudo apt install g++ libx11-dev libavformat-dev libavcodec-dev libavutil-dev libswscale-dev`
 
 ## Install
 
 ```sh
-cp mwc ~/.local/bin/
+git clone https://github.com/EliBytes-larp/mwc.git
+cd mwc
+./install.sh
 ```
 
 ## Usage
