@@ -1,2 +1,25 @@
 # mwc
-a minimal wallpaper changr that works on wayland and x11 in under 100 lines of code :p
+
+Minimal C++ wallpaper setter for X11/XWayland.
+
+- Sets wallpaper itself (no `feh`/`swaybg`/etc.)
+- Supports image and video files via FFmpeg
+- Exits after the wallpaper is set
+
+## Build
+
+```sh
+g++ -O2 -s -o mwc mwc.cpp -lX11 -lavformat -lavcodec -lavutil -lswscale
+```
+
+## Install
+
+```sh
+cp mwc ~/.local/bin/
+```
+
+## Usage
+
+```sh
+mwc /path/to/image_or_video
+```
