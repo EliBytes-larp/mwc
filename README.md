@@ -17,6 +17,8 @@ sh install.sh
 
 The installer installs dependencies (Arch/Debian/Fedora/openSUSE), builds `mwc`, copies it to `~/.local/bin`, then removes the cloned folder.
 
+Add `~/.local/bin` to `PATH` (`fish_add_path ~/.local/bin`, or `export PATH="$HOME/.local/bin:$PATH"`).
+
 ## Usage
 
 ```sh

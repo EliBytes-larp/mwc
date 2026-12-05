@@ -19,3 +19,4 @@ install -m 755 "$DIR/mwc" "$HOME/.local/bin/mwc"
 cd "$HOME"
 rm -rf "$DIR"
 echo "installed: $HOME/.local/bin/mwc"
+case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) echo "note: add $HOME/.local/bin to PATH (fish: fish_add_path $HOME/.local/bin)" ;; esac
