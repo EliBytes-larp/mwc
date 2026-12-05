@@ -1,18 +1,27 @@
 #include <X11/Xlib.h>
 #include <X11/Xatom.h>
 #include <cstdlib>
+#include <cstdio>
 #include <unistd.h>
+#include <signal.h>
 #include <time.h>
 extern "C"{
 #include <libavformat/avformat.h>
 #include <libavcodec/avcodec.h>
 #include <libswscale/swscale.h>
-#include <libavutil/time.h>
 }
 
 static double now(){
     struct timespec t; clock_gettime(CLOCK_MONOTONIC,&t);
     return t.tv_sec+t.tv_nsec/1e9;
+}
+static void killold(){
+    FILE*f=fopen("/tmp/mwc.pid","r");
+    if(f){int p=0;if(fscanf(f,"%d",&p)==1&&p>0&&p!=getpid())kill(p,SIGTERM);fclose(f);}
+}
+static void writepid(){
+    FILE*f=fopen("/tmp/mwc.pid","w");
+    if(f){fprintf(f,"%d",getpid());fclose(f);}
 }
 
 int main(int c,char**v){
@@ -68,12 +77,13 @@ int main(int c,char**v){
                 XClearWindow(d,r);
                 XFlush(d);
                 n++;
-                if(n==2&&!bg){bg=1;if(fork()>0)_exit(0);setsid();}
+                if(n==1){killold();writepid();}
+                if(n==2&&!bg){bg=1;if(fork()>0)_exit(0);setsid();writepid();}
                 if(n>1||bg){
                     double pts=fr->best_effort_timestamp==AV_NOPTS_VALUE?n/fps:fr->best_effort_timestamp*tbase;
                     if(start==0)start=now()-pts;
-                    double d=start+base+pts-now();
-                    if(d>0&&d<5)usleep((useconds_t)(d*1000000));
+                    double dly=start+base+pts-now();
+                    if(dly>0&&dly<5)usleep((useconds_t)(dly*1000000));
                 }
             }
         }
