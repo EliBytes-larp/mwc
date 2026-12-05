@@ -16,7 +16,7 @@ Minimal C++ wallpaper setter for X11/XWayland.
 ```sh
 git clone https://github.com/EliBytes-larp/mwc.git
 cd mwc
-./install.sh
+sh install.sh
 ```
 
 ## Usage
