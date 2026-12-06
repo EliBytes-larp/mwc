@@ -1,11 +1,12 @@
 # mwc
 
-Minimal C++ wallpaper setter for X11/XWayland.
+Minimal wallpaper setter for X11/XWayland. One small C++ binary, no helpers.
 
-- Sets wallpaper itself (no `feh`/`swaybg`/etc.)
-- Supports image and video files via FFmpeg
-- Exits after the wallpaper is set (videos keep playing in background)
-- Seamless switching between images and videos
+- Sets the root wallpaper itself (no `feh`/`swaybg`/etc.)
+- Images and looping videos (FFmpeg), seamless switching between them
+- Frames go through MIT-SHM staging — nothing crosses the socket per frame
+- VAAPI hardware decode when available (zero-copy mapped surfaces), software decode otherwise
+- Exits as soon as the first frame is on screen; videos keep playing in the background
 
 ## Install
 
