@@ -2,7 +2,6 @@
 set -e
 DIR="$(cd "$(dirname "$0")" && pwd)"
 
-# Detect privilege escalation tool (root -> doas -> sudo)
 if [ "$(id -u)" -eq 0 ]; then
     PRIV=""
 elif command -v doas >/dev/null 2>&1; then
